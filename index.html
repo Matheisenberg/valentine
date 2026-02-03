@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Hey Zeyno 💕</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(to bottom, #ff9a9e 0%, #fad0c4 99%, #fad0c4 100%);
+      min-height: 100vh;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: #333;
+      text-align: center;
+      overflow: hidden;
+    }
+    h1 {
+      font-size: 3.5rem;
+      color: #e91e63;
+      margin: 20px;
+      text-shadow: 2px 2px 10px rgba(255,255,255,0.8);
+    }
+    .buttons {
+      margin: 30px 0;
+    }
+    button {
+      font-size: 1.8rem;
+      padding: 15px 40px;
+      margin: 0 20px;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: all 0.3s;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    }
+    #yesBtn {
+      background: #ff4081;
+      color: white;
+    }
+    #yesBtn:hover { transform: scale(1.15); background: #f50057; }
+    #noBtn {
+      background: #78909c;
+      color: white;
+    }
+    #noBtn:hover { background: #607d8b; }
+    #photoContainer {
+      display: none;
+      margin-top: 30px;
+    }
+    #ourPhoto {
+      max-width: 90%;
+      max-height: 60vh;
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(233,30,99,0.5);
+      border: 8px solid white;
+    }
+    #finalText {
+      font-size: 3rem;
+      color: #d81b60;
+      margin: 20px;
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.08); }
+      100% { transform: scale(1); }
+    }
+    canvas { position: fixed; top: 0; left: 0; pointer-events: none; z-index: 999; }
+  </style>
+</head>
+<body>
+
+  <h1 id="question">Zeyno, willst du mein<br>Valentinstag-Schatz sein? 💖</h1>
+
+  <div class="buttons" id="buttons">
+    <button id="yesBtn">Ja! 😍</button>
+    <button id="noBtn">Nein 😢</button>
+  </div>
+
+  <div id="photoContainer">
+    <div id="finalText">Jaaaaaaa! Ich liebe dich! 🥰❤️</div>
+    <img id="ourPhoto" src="DEIN_FOTO_LINK_HIER" alt="Wir beide">
+  </div>
+
+  <!-- Confetti Library (sehr klein & schnell) -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+
+  <script>
+    const yesBtn = document.getElementById('yesBtn');
+    const noBtn = document.getElementById('noBtn');
+    const question = document.getElementById('question');
+    const buttons = document.getElementById('buttons');
+    const photoContainer = document.getElementById('photoContainer');
+
+    yesBtn.addEventListener('click', () => {
+      question.style.display = 'none';
+      buttons.style.display = 'none';
+      photoContainer.style.display = 'block';
+
+      // Konfetti-Party!
+      const duration = 5 * 1000;
+      const end = Date.now() + duration;
+
+      (function frame() {
+        confetti({
+          particleCount: 5,
+          angle: 60,
+          spread: 55,
+          origin: { x: 0 }
+        });
+        confetti({
+          particleCount: 5,
+          angle: 120,
+          spread: 55,
+          origin: { x: 1 }
+        });
+
+        if (Date.now() < end) {
+          requestAnimationFrame(frame);
+        }
+      }());
+    });
+
+    noBtn.addEventListener('click', () => {
+      noBtn.innerText = "Wirklich? 😭";
+      yesBtn.style.fontSize = '2.2rem'; // wird etwas größer
+    });
+  </script>
+
+</body>
+</html>
